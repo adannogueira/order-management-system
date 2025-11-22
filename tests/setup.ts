@@ -4,7 +4,7 @@ import { Pool } from 'pg';
 import { afterAll, beforeEach } from 'vitest';
 import type { DB } from '../src/shared/infrastructure/database/types.js';
 
-config({ path: '.env.test' });
+config({ path: '.env.test', quiet: true });
 
 beforeEach(async () => {
   await clearDatabase();
@@ -15,7 +15,7 @@ afterAll(async () => {
 });
 
 async function clearDatabase() {
-  const tables = ['public.users'] as const;
+  const tables = ['public.users', 'public.products'] as const;
   const dialect = new PostgresDialect({
     pool: new Pool({ connectionString: process.env.DATABASE_URL }),
   });
