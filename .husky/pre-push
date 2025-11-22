@@ -1,0 +1,2 @@
+pnpm run test:unit --run
+pnpm run test:integration --run
