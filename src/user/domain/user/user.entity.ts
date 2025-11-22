@@ -38,8 +38,6 @@ export class User {
     return {
       id: this.id,
       email: this.email,
-      createdAt: this.createdAt,
-      updatedAt: this.updatedAt,
     };
   }
 
