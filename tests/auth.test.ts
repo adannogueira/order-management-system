@@ -7,7 +7,7 @@ describe('/auth', () => {
   const app = createApp();
   const api = dsl(app);
 
-  describe('/register', () => {
+  describe('POST /register', () => {
     it('User creates account', async () => {
       const response = await api.user.register({
         email: faker.internet.email(),
@@ -33,7 +33,7 @@ describe('/auth', () => {
     });
   });
 
-  describe('/login', () => {
+  describe('POST /login', () => {
     it('User logs in successfully', async () => {
       const email = faker.internet.email();
       const password = faker.internet.password();
@@ -55,7 +55,7 @@ describe('/auth', () => {
     });
   });
 
-  describe('/me', () => {
+  describe('GET /me', () => {
     it('Get current user info', async () => {
       const email = faker.internet.email();
       const password = faker.internet.password();
