@@ -1,6 +1,6 @@
+import { NotFoundError } from '@/shared/application/application.error.js';
 import type { IUserRepository } from '@/user/domain/user/user.repository.interface.js';
 import type { WhoAmIInputDto, WhoAmIOutputDto } from '../dto/whoami.dto.js';
-import { NotFoundError } from '../errors/user.errors.js';
 
 export class WhoAmIUseCase {
   constructor(private readonly userRepository: IUserRepository) {}

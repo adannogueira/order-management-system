@@ -40,7 +40,7 @@ export const createUserRouter = (): ExpressRouter => {
     },
   );
 
-  router.get('/me', authenticate, async (req: Request, res: Response) => {
+  router.get('/whoami', authenticate, async (req: Request, res: Response) => {
     const authenticatedReq = req as AuthenticatedRequest;
     const result = await whoAmIUseCase.execute(authenticatedReq.user.email);
     res.json({ status: 'success', data: result });
