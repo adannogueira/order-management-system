@@ -6,7 +6,7 @@ export const FindProductInputDto = z
   })
   .meta({
     id: 'FindProductInputDto',
-    description: 'Search criteria for finding products',
+    description: 'Search criteria for finding products by name',
   });
 
 export type FindProductInputDto = z.infer<typeof FindProductInputDto>;

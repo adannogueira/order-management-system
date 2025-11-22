@@ -19,6 +19,12 @@ export async function up(db: Kysely<DB>): Promise<void> {
     .using('gin')
     .expression(sql`name gin_trgm_ops`)
     .execute();
+
+  await db.schema
+    .createIndex('products_created_at_index')
+    .on('products')
+    .column('created_at')
+    .execute();
 }
 
 export async function down(db: Kysely<DB>): Promise<void> {

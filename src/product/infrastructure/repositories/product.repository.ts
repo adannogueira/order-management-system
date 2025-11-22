@@ -2,7 +2,11 @@ import type { DB } from '@shared/infrastructure/database/types.js';
 import type { Kysely } from 'kysely';
 import { sql } from 'kysely';
 import { Product } from '@/product/domain/product/product.entity.js';
-import type { IProductRepository } from '@/product/domain/product/product.repository.interface.js';
+import type {
+  IProductRepository,
+  CursorPaginatedResult,
+  CursorPaginationParams,
+} from '@/product/domain/product/product.repository.interface.js';
 
 export class ProductRepository implements IProductRepository {
   constructor(private readonly db: Kysely<DB>) {}
@@ -31,6 +35,7 @@ export class ProductRepository implements IProductRepository {
       .selectAll()
       .where(sql`similarity(name, ${name})`, '>', 0.3)
       .orderBy(sql`similarity(name, ${name})`, 'desc')
+      .limit(10)
       .execute();
 
     return products.map((product) =>
@@ -62,22 +67,40 @@ export class ProductRepository implements IProductRepository {
     );
   }
 
-  async findAll(): Promise<Product[]> {
-    const products = await this.db
+  async findAll(pagination: CursorPaginationParams): Promise<CursorPaginatedResult<Product>> {
+    const { cursor, limit } = pagination;
+
+    let query = this.db
       .selectFrom('products')
       .selectAll()
-      .orderBy('name', 'asc')
-      .execute();
+      .orderBy('createdAt', 'desc')
+      .orderBy('id', 'desc');
 
-    return products.map((product) =>
-      Product.from(
-        product.id,
-        product.name,
-        product.price,
-        product.createdAt,
-        product.updatedAt,
+    if (cursor) {
+      const cursorDate = new Date(cursor);
+      query = query.where('createdAt', '<', cursorDate);
+    }
+
+    const products = await query.limit(limit + 1).execute();
+    const hasMore = products.length > limit;
+    const items = hasMore ? products.slice(0, limit) : products;
+    const nextCursor = hasMore && items.length > 0 
+      ? items[items.length - 1]!.createdAt.toISOString()
+      : null;
+
+    return {
+      items: items.map((product) =>
+        Product.from(
+          product.id,
+          product.name,
+          product.price,
+          product.createdAt,
+          product.updatedAt,
+        ),
       ),
-    );
+      nextCursor,
+      hasMore,
+    };
   }
 
   async save(product: Product): Promise<Product> {

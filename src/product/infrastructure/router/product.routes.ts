@@ -6,6 +6,7 @@ import { validate } from '@/shared/middleware/validation.middleware.js';
 import { AddProductInputDto } from '@/product/application/dto/add-product.dto.js';
 import { ChangePriceRequestDto } from '@/product/application/dto/change-price.dto.js';
 import { FindProductInputDto } from '@/product/application/dto/find-product.dto.js';
+import { ListProductsInputDto } from '@/product/application/dto/list-products.dto.js';
 import { AddProductUseCase } from '@/product/application/use-cases/add-product.use-case.js';
 import { ChangePriceUseCase } from '@/product/application/use-cases/change-price.use-case.js';
 import { FindProductUseCase } from '@/product/application/use-cases/find-product.use-case.js';
@@ -43,8 +44,11 @@ export const createProductRouter = (): ExpressRouter => {
     },
   );
 
-  router.get('/', async (_: Request, res: Response) => {
-    const result = await listProductsUseCase.execute();
+  router.get('/', validate(ListProductsInputDto), async (req: Request, res: Response) => {
+    const result = await listProductsUseCase.execute({
+      cursor: req.query.cursor as string | undefined,
+      limit: Number(req.query.limit) || 10,
+    });
     res.json({ status: 'success', data: result });
   });
 

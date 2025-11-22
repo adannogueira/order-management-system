@@ -1,11 +1,16 @@
 import type { IProductRepository } from '@/product/domain/product/product.repository.interface.js';
-import type { ListProductsOutputDto } from '../dto/list-products.dto.js';
+import type { ListProductsInputDto, ListProductsResponseDto } from '../dto/list-products.dto.js';
 
 export class ListProductsUseCase {
   constructor(private readonly productRepository: IProductRepository) {}
 
-  async execute(): Promise<ListProductsOutputDto[]> {
-    const products = await this.productRepository.findAll();
-    return products.map((product) => product.toJSON());
+  async execute(data: ListProductsInputDto): Promise<ListProductsResponseDto> {
+    const { cursor, limit } = data;
+    const { items, nextCursor, hasMore } = await this.productRepository.findAll({ cursor, limit });
+    return {
+      items: items.map((product) => product.toJSON()),
+      nextCursor,
+      hasMore,
+    };
   }
 }
