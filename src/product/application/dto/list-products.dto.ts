@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const ListProductsInputDto = z
   .object({
-    cursor: z.string().optional(),
+    cursor: z.iso.datetime().optional(),
     limit: z.coerce.number().int().positive().max(100).default(10),
   })
   .meta({
