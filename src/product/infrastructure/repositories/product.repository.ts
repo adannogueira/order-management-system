@@ -107,7 +107,7 @@ export class ProductRepository implements IProductRepository {
   async update(product: Product): Promise<Product> {
     const result = await this.db
       .updateTable('products')
-      .set({ price: product.priceInCents })
+      .set({ price: product.priceInCents, updatedAt: new Date() })
       .where('id', '=', product.id)
       .returningAll()
       .executeTakeFirstOrThrow();
