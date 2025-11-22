@@ -55,7 +55,9 @@ function assert(response: request.Response) {
           expect(response.body.data.length).toBe(length);
         },
         containing(name: string, price: number) {
-          const product = response.body.data.find((p: any) => p.name === name);
+          const product = response.body.data.find(
+            (p: { name: string; price: number }) => p.name === name,
+          );
           expect(product).toBeTruthy();
           expect(product.price).toBe(price);
         },
@@ -69,7 +71,7 @@ function assert(response: request.Response) {
           expect(response.body.data.length).toBe(length);
         },
         containing(name: string) {
-          const product = response.body.data.find((p: any) => p.name === name);
+          const product = response.body.data.find((p: { name: string }) => p.name === name);
           expect(product).toBeTruthy();
         },
       };

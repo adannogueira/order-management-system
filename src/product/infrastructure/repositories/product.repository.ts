@@ -3,9 +3,9 @@ import type { Kysely } from 'kysely';
 import { sql } from 'kysely';
 import { Product } from '@/product/domain/product/product.entity.js';
 import type {
-  IProductRepository,
   CursorPaginatedResult,
   CursorPaginationParams,
+  IProductRepository,
 } from '@/product/domain/product/product.repository.interface.js';
 
 export class ProductRepository implements IProductRepository {
@@ -39,13 +39,7 @@ export class ProductRepository implements IProductRepository {
       .execute();
 
     return products.map((product) =>
-      Product.from(
-        product.id,
-        product.name,
-        product.price,
-        product.createdAt,
-        product.updatedAt,
-      ),
+      Product.from(product.id, product.name, product.price, product.createdAt, product.updatedAt),
     );
   }
 
@@ -84,19 +78,12 @@ export class ProductRepository implements IProductRepository {
     const products = await query.limit(limit + 1).execute();
     const hasMore = products.length > limit;
     const items = hasMore ? products.slice(0, limit) : products;
-    const nextCursor = hasMore && items.length > 0 
-      ? items[items.length - 1]!.createdAt.toISOString()
-      : null;
+    const lastItem = items[items.length - 1];
+    const nextCursor = hasMore && lastItem ? lastItem.createdAt.toISOString() : null;
 
     return {
       items: items.map((product) =>
-        Product.from(
-          product.id,
-          product.name,
-          product.price,
-          product.createdAt,
-          product.updatedAt,
-        ),
+        Product.from(product.id, product.name, product.price, product.createdAt, product.updatedAt),
       ),
       nextCursor,
       hasMore,
@@ -114,13 +101,7 @@ export class ProductRepository implements IProductRepository {
       .returningAll()
       .executeTakeFirstOrThrow();
 
-    return Product.from(
-      result.id,
-      result.name,
-      result.price,
-      result.createdAt,
-      result.updatedAt,
-    );
+    return Product.from(result.id, result.name, result.price, result.createdAt, result.updatedAt);
   }
 
   async update(product: Product): Promise<Product> {
@@ -131,12 +112,6 @@ export class ProductRepository implements IProductRepository {
       .returningAll()
       .executeTakeFirstOrThrow();
 
-    return Product.from(
-      result.id,
-      result.name,
-      result.price,
-      result.createdAt,
-      result.updatedAt,
-    );
+    return Product.from(result.id, result.name, result.price, result.createdAt, result.updatedAt);
   }
 }

@@ -1,7 +1,7 @@
 import type { Router as ExpressRouter } from 'express';
 import { Router } from 'express';
-import { createUserRouter } from '@/user/infrastructure/router/user.routes.js';
 import { createProductRouter } from '@/product/infrastructure/router/product.routes.js';
+import { createUserRouter } from '@/user/infrastructure/router/user.routes.js';
 
 export const createApiRouter = (): ExpressRouter => {
   const router = Router();

@@ -1,7 +1,7 @@
+import { ConflictError } from '@/shared/application/application.error.js';
 import { User } from '@/user/domain/user/user.entity.js';
 import type { IUserRepository } from '@/user/domain/user/user.repository.interface.js';
 import type { RegisterInputDto, RegisterOutputDto } from '../dto/register.dto.js';
-import { ConflictError } from '@/shared/application/application.error.js';
 
 export class RegisterUseCase {
   constructor(private readonly userRepository: IUserRepository) {}

@@ -31,7 +31,13 @@ export class Product {
     return new Product(randomUUID(), name, priceInCents, now, now);
   }
 
-  static from(id: string, name: string, priceInCents: number, createdAt: Date, updatedAt: Date): Product {
+  static from(
+    id: string,
+    name: string,
+    priceInCents: number,
+    createdAt: Date,
+    updatedAt: Date,
+  ): Product {
     return new Product(id, name, priceInCents, createdAt, updatedAt);
   }
 

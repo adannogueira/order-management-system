@@ -1,8 +1,8 @@
 import { env } from '@shared/config/env.js';
 import jwt from 'jsonwebtoken';
+import { ValidationError } from '@/shared/application/application.error.js';
 import type { IUserRepository } from '@/user/domain/user/user.repository.interface.js';
 import type { LoginInputDto, LoginOutputDto } from '../dto/login.dto.js';
-import { ValidationError } from '@/shared/application/application.error.js';
 
 export class LoginUseCase {
   constructor(private readonly userRepository: IUserRepository) {}

@@ -1,12 +1,12 @@
+import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { Product } from './product.entity.js';
-import { randomUUID } from 'node:crypto';
 
 describe('Product Entity', () => {
   it('Creates a product, holding the price in cents internally', () => {
     const name = 'Coffee Beans';
     const priceInCents = 14999;
-    
+
     const product = Product.create(name, 149.99);
 
     expect(product.id).toBeTruthy();
@@ -35,21 +35,20 @@ describe('Product Entity', () => {
     expect(() => Product.create(name, 10)).toThrow(errorMessage);
   });
 
-
   it.each([
     ['negative', -10, 'price should be greater than 0'],
     ['zero', 0, 'price should be greater than 0'],
-    ['invalid', 'invalid' as any, 'price should be a number'],
+    ['invalid', 'invalid' as unknown as number, 'price should be a number'],
   ])('Does not create a product with %s price', (_, price, errorMessage) => {
     const tryProductCreation = (price: number) => Product.create('Product', price);
-    
+
     expect(() => tryProductCreation(price)).toThrow(errorMessage);
   });
 
   it('Updates product price', () => {
     const price = 199.99;
     const product = Product.create('Coffee Beans', 100);
-    
+
     const updated = product.changePrice(price);
 
     expect(updated.priceInCents).toBe(19999);
@@ -62,7 +61,7 @@ describe('Product Entity', () => {
     const product = Product.create('Coffee Beans', 100);
 
     const tryChangingPrice = (newPrice: number) => product.changePrice(newPrice);
-    
+
     expect(() => tryChangingPrice(0)).toThrow('price should be greater than 0');
     expect(() => tryChangingPrice(-50)).toThrow('price should be greater than 0');
   });
@@ -73,7 +72,7 @@ describe('Product Entity', () => {
     const priceInCents = 14999;
     const createdAt = new Date();
     const updatedAt = new Date();
-    
+
     const product = Product.from(id, name, priceInCents, createdAt, updatedAt);
 
     expect(product.id).toBe(id);
@@ -88,13 +87,13 @@ describe('Product Entity', () => {
     const name = 'Coffee Beans';
     const price = 149.99;
     const product = Product.create(name, price);
-    
+
     const json = product.toJSON();
 
     expect(json).toEqual({
       id: product.id,
       name: name,
-      price: price
+      price: price,
     });
   });
 });

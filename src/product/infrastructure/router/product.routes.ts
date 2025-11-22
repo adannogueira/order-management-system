@@ -1,8 +1,5 @@
 import type { Router as ExpressRouter, Request, Response } from 'express';
 import { Router } from 'express';
-import { db } from '@/shared/infrastructure/database/connection.js';
-import { authenticate } from '@/shared/middleware/auth.middleware.js';
-import { validate } from '@/shared/middleware/validation.middleware.js';
 import { AddProductInputDto } from '@/product/application/dto/add-product.dto.js';
 import { ChangePriceRequestDto } from '@/product/application/dto/change-price.dto.js';
 import { FindProductInputDto } from '@/product/application/dto/find-product.dto.js';
@@ -11,6 +8,9 @@ import { AddProductUseCase } from '@/product/application/use-cases/add-product.u
 import { ChangePriceUseCase } from '@/product/application/use-cases/change-price.use-case.js';
 import { FindProductUseCase } from '@/product/application/use-cases/find-product.use-case.js';
 import { ListProductsUseCase } from '@/product/application/use-cases/list-products.use-case.js';
+import { db } from '@/shared/infrastructure/database/connection.js';
+import { authenticate } from '@/shared/middleware/auth.middleware.js';
+import { validate } from '@/shared/middleware/validation.middleware.js';
 import { ProductRepository } from '../repositories/product.repository.js';
 
 export const createProductRouter = (): ExpressRouter => {
@@ -34,7 +34,7 @@ export const createProductRouter = (): ExpressRouter => {
   );
 
   router.patch(
-    '/:id/price', 
+    '/:id/price',
     authenticate,
     validate(ChangePriceRequestDto),
     async (req: Request, res: Response) => {

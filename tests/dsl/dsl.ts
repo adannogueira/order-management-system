@@ -1,6 +1,6 @@
 import type { Express } from 'express';
-import { auth } from './user.dsl.js';
 import { product } from './product.dsl.js';
+import { auth } from './user.dsl.js';
 
 export const dsl = (app: Express) =>
   Object.freeze({

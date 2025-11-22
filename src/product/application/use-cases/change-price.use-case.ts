@@ -1,6 +1,6 @@
 import type { IProductRepository } from '@/product/domain/product/product.repository.interface.js';
-import type { ChangePriceInputDto, ChangePriceOutputDto } from '../dto/change-price.dto.js';
 import { NotFoundError } from '@/shared/application/application.error.js';
+import type { ChangePriceInputDto, ChangePriceOutputDto } from '../dto/change-price.dto.js';
 
 export class ChangePriceUseCase {
   constructor(private readonly productRepository: IProductRepository) {}

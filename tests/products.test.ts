@@ -18,7 +18,7 @@ describe('/products', () => {
   describe('POST /', () => {
     it('Creates a product', async () => {
       const token = await getAuthToken();
-      
+
       const response = await api.product.addProduct(
         { name: 'Premium Coffee Beans', price: 149.99 },
         token,
@@ -47,7 +47,7 @@ describe('/products', () => {
 
     it('Fails to create a product with invalid price', async () => {
       const token = await getAuthToken();
-      
+
       const response = await api.product.addProduct({ name: 'Free Latte', price: 0 }, token);
 
       api.product.assert(response).toBeUnprocessableEntity();
@@ -55,7 +55,7 @@ describe('/products', () => {
 
     it('Fails to create a product with empty name', async () => {
       const token = await getAuthToken();
-      
+
       const response = await api.product.addProduct({ name: '', price: 100 }, token);
 
       api.product.assert(response).toBeUnprocessableEntity();
@@ -66,27 +66,18 @@ describe('/products', () => {
     it('Lists existing products', async () => {
       const token = await getAuthToken();
       await api.product.addProduct({ name: 'Machiatto', price: 99.99 }, token);
-      await api.product.addProduct({ name: 'Double Espresso', price: 149.50 }, token);
+      await api.product.addProduct({ name: 'Double Espresso', price: 149.5 }, token);
 
       const response = await api.product.listProducts();
 
-      api.product
-        .assert(response)
-        .toBeProductList()
-        .containing('Machiatto', 99.99);
-      api.product
-        .assert(response)
-        .toBeProductList()
-        .containing('Double Espresso', 149.50);
+      api.product.assert(response).toBeProductList().containing('Machiatto', 99.99);
+      api.product.assert(response).toBeProductList().containing('Double Espresso', 149.5);
     });
 
     it('List is empty when no products exist', async () => {
       const response = await api.product.listProducts();
 
-      api.product
-        .assert(response)
-        .toBeProductList()
-        .withLength(0);
+      api.product.assert(response).toBeProductList().withLength(0);
     });
   });
 
@@ -97,10 +88,7 @@ describe('/products', () => {
 
       const response = await api.product.findProducts('Arabica Coffee Beans');
 
-      api.product
-        .assert(response)
-        .toBeProductSearchResults()
-        .withLength(1);
+      api.product.assert(response).toBeProductSearchResults().withLength(1);
     });
 
     it('Finds products by mistyped name match', async () => {
@@ -109,10 +97,7 @@ describe('/products', () => {
 
       const response = await api.product.findProducts('Colmbian Coffe');
 
-      api.product
-        .assert(response)
-        .toBeProductSearchResults()
-        .containing('Colombian Coffee');
+      api.product.assert(response).toBeProductSearchResults().containing('Colombian Coffee');
     });
 
     it('Finds products by partial name', async () => {
@@ -125,7 +110,7 @@ describe('/products', () => {
 
       const assertion = api.product.assert(response).toBeProductSearchResults();
       assertion.containing('Espresso Blend');
-      assertion.containing('Espresso Machine')
+      assertion.containing('Espresso Machine');
       assertion.withLength(2);
     });
 
@@ -135,10 +120,7 @@ describe('/products', () => {
 
       const response = await api.product.findProducts('Iced Tea');
 
-      api.product
-        .assert(response)
-        .toBeProductSearchResults()
-        .withLength(0);
+      api.product.assert(response).toBeProductSearchResults().withLength(0);
     });
   });
 
@@ -182,10 +164,7 @@ describe('/products', () => {
 
     it('Fails to update price without authentication', async () => {
       const token = await getAuthToken();
-      const createResponse = await api.product.addProduct(
-        { name: 'Mocha', price: 100 },
-        token,
-      );
+      const createResponse = await api.product.addProduct({ name: 'Mocha', price: 100 }, token);
       const productId = createResponse.body.data.id;
 
       const response = await api.product.changePrice(productId, 200, 'invalid-token');
