@@ -9,7 +9,7 @@ export default defineConfig({
     environment: 'node',
     globals: false,
     setupFiles: ['./tests/setup.ts'],
-    maxConcurrency: 1,
+    fileParallelism: false,
     testTimeout: 10000,
   },
   resolve: {
