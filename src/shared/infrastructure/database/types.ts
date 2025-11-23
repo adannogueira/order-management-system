@@ -4,6 +4,7 @@
  */
 
 import type { ColumnType } from 'kysely';
+import type { OrderItem } from '@/order/domain/order/order.entity.js';
 
 export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
   ? ColumnType<S, I | undefined, U>
@@ -27,7 +28,7 @@ export interface Orders {
   createdAt: Generated<Timestamp>;
   customerId: string;
   id: string;
-  items: Json;
+  items: ColumnType<OrderItem[], string, string>;
   status: string;
   totalAmount: number;
   updatedAt: Generated<Timestamp>;

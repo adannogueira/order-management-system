@@ -1,6 +1,6 @@
 import { OrderStatus } from '@/order/domain/order/order.entity.js';
 import type { IOrderRepository } from '@/order/domain/order/order.repository.interface.js';
-import { NotFoundError } from '@/shared/application/application.error.js';
+import { ConflictError, NotFoundError } from '@/shared/application/application.error.js';
 import type { CancelOrderOutputDto } from '../dto/cancel-order.dto.js';
 
 export class CancelOrderUseCase {
@@ -11,10 +11,10 @@ export class CancelOrderUseCase {
     if (!order) throw new NotFoundError('Order not found');
     if (order.customerId !== customerId) throw new NotFoundError('Order not found');
     if (!order.canTransitionToStatus(OrderStatus.CANCELLED)) {
-      throw new Error('Cannot cancel order in its current status');
+      throw new ConflictError('Cannot cancel order in its current status');
     }
     order.cancel();
     const cancelledOrder = await this.orderRepository.update(order);
-    return { id: cancelledOrder.id };
+    return { id: cancelledOrder.id, status: cancelledOrder.status };
   }
 }

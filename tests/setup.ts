@@ -15,7 +15,7 @@ afterAll(async () => {
 });
 
 async function clearDatabase() {
-  const tables = ['public.users', 'public.products'] as const;
+  const tables = ['public.users', 'public.products', 'public.orders'] as const;
   const dialect = new PostgresDialect({
     pool: new Pool({ connectionString: process.env.DATABASE_URL }),
   });

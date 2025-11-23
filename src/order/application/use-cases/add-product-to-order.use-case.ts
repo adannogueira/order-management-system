@@ -1,6 +1,6 @@
 import type { IOrderRepository } from '@/order/domain/order/order.repository.interface.js';
 import type { IProductService } from '@/order/domain/product/product.service.interface.js';
-import { NotFoundError } from '@/shared/application/application.error.js';
+import { ConflictError, NotFoundError } from '@/shared/application/application.error.js';
 import type {
   AddProductToOrderInputDto,
   AddProductToOrderOutputDto,
@@ -21,7 +21,7 @@ export class AddProductToOrderUseCase {
     if (!order) throw new NotFoundError('Order not found');
     if (order.customerId !== customerId) throw new NotFoundError('Order not found');
     if (!order.canAddProducts()) {
-      throw new Error('Cannot add products to order in its current status');
+      throw new ConflictError('Cannot add products to order in its current status');
     }
     const product = await this.productService.getProductById(data.productId);
     if (!product) {

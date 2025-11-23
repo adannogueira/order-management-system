@@ -1,5 +1,5 @@
 import type { IOrderRepository } from '@/order/domain/order/order.repository.interface.js';
-import { NotFoundError } from '@/shared/application/application.error.js';
+import { ConflictError, NotFoundError } from '@/shared/application/application.error.js';
 import type {
   ChangeOrderStatusInputDto,
   ChangeOrderStatusOutputDto,
@@ -17,7 +17,7 @@ export class ChangeOrderStatusUseCase {
     if (!order) throw new NotFoundError('Order not found');
     if (order.customerId !== customerId) throw new NotFoundError('Order not found');
     if (!order.canTransitionToStatus(data.status)) {
-      throw new Error('Cannot change order to the requested status');
+      throw new ConflictError('Cannot change order to the requested status');
     }
     order.changeStatus(data.status);
     const updatedOrder = await this.orderRepository.update(order);

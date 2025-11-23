@@ -5,7 +5,9 @@ export async function up(db: Kysely<DB>): Promise<void> {
   await db.schema
     .createTable('orders')
     .addColumn('id', 'uuid', (col) => col.primaryKey().notNull())
-    .addColumn('customer_id', 'uuid', (col) => col.notNull())
+    .addColumn('customer_id', 'uuid', (col) =>
+      col.references('users.id').onDelete('restrict').notNull(),
+    )
     .addColumn('total_amount', 'integer', (col) => col.notNull())
     .addColumn('status', 'varchar(20)', (col) => col.notNull())
     .addColumn('items', 'jsonb', (col) => col.notNull())

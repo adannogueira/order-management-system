@@ -1,5 +1,6 @@
 import type { Router as ExpressRouter } from 'express';
 import { Router } from 'express';
+import { createOrderRouter } from '@/order/infrastructure/router/order.routes.js';
 import { createProductRouter } from '@/product/infrastructure/router/product.routes.js';
 import { createUserRouter } from '@/user/infrastructure/router/user.routes.js';
 
@@ -12,6 +13,7 @@ export const createApiRouter = (): ExpressRouter => {
 
   router.use('/auth', createUserRouter());
   router.use('/products', createProductRouter());
+  router.use('/orders', createOrderRouter());
 
   return router;
 };

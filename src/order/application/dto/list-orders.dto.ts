@@ -5,7 +5,7 @@ export const ListOrdersInputDto = z
   .object({
     status: z.enum(OrderStatus).optional(),
     cursor: z.string().optional(),
-    limit: z.number().int().positive().max(100).default(10),
+    limit: z.coerce.number().int().positive().max(100).default(10),
   })
   .meta({
     id: 'ListOrdersInputDto',
