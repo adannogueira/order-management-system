@@ -2,6 +2,7 @@ import { env } from '@shared/config/env.js';
 import type { ZodOpenApiPathsObject } from 'zod-openapi';
 import { createDocument } from 'zod-openapi';
 import { healthPaths } from './paths/health.paths.js';
+import { orderPaths } from './paths/order.paths.js';
 import { productPaths } from './paths/product.paths.js';
 import { userPaths } from './paths/user.paths.js';
 
@@ -10,6 +11,7 @@ export const generateOpenApiDocument = () => {
     ...healthPaths,
     ...userPaths,
     ...productPaths,
+    ...orderPaths,
   };
 
   return createDocument({

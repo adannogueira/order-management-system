@@ -312,6 +312,10 @@
       ]
     },
     {
+      "name": "Orders",
+      "item": []
+    },
+    {
       "name": "Health Check",
       "event": [
         {
@@ -356,6 +360,10 @@
     },
     {
       "key": "productCursor",
+      "value": ""
+    },
+    {
+      "key": "orderId",
       "value": ""
     }
   ]
