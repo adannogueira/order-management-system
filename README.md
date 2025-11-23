@@ -45,6 +45,14 @@ pnpm run db:migrate       # Run database migrations
 ## API Documentation
 
 - **Swagger UI**: `http://localhost:3000/api-docs`
+- **Postman Collection**: Available in [`requests/postman_collection.json`](./requests/postman_collection.json)
+
+### Using the Postman Collection
+
+1. Import `requests/postman_collection.json` into Postman
+2. Set collection variable `host` to `http://localhost:3000/api/v1`
+3. Run the **Auth → Register** and **Login** requests (token auto-saves)
+4. Authenticated requests use the saved token automatically
 
 ## Testing
 
@@ -83,3 +91,27 @@ NODE_ENV=development
 - CORS with environment-aware origin checking
 - Rate limiting (general + auth-specific)
 - JWT token authentication
+
+## Architectural Decisions
+
+**DDD with Domain Boundaries**: Modular monolith organized by domains (order, product, user) with clear layer separation (domain/application/infrastructure). Enables future service splitting while maintaining low complexity for current scale.
+
+**Technology Choices**:
+- **Kysely**: Lightweight, SQL-like query builder with full TypeScript type safety
+- **Zod**: TypeScript-first validation without experimental decorators, integrates seamlessly with OpenAPI
+- **Biome**: Single tool replacing ESLint + Prettier, faster and conflict-free
+
+**Repository Pattern**: Interface-based repositories enable cross-module sharing (e.g., ProductService in orders) while maintaining domain independence and testability.
+
+**PostgreSQL + Migrations**: Enterprise-grade relational DB for structured entities with version-controlled schema evolution.
+
+**JWT Authentication**: Stateless auth reduces server load. Trade-off: cannot instantly revoke tokens
+
+**Testing Strategy**: 
+- Unit tests (`*.spec.ts`): Fast domain/business logic tests, no dependencies
+- Integration tests (`*.test.ts`): API endpoint tests with database, run sequentially
+- DSL pattern: Readable test scenarios for domain experts and developers
+
+**API Design**:
+- Versioning (`/api/v1`): Protects integration contracts from breaking changes
+- Cursor pagination: Faster queries, supports infinite scroll UX
