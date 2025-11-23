@@ -5,7 +5,7 @@ import jwt from 'jsonwebtoken';
 
 export interface AuthenticatedRequest extends Request {
   user: {
-    userId: number;
+    userId: string;
     email: string;
   };
 }
@@ -24,7 +24,7 @@ export const authenticate = (req: Request, res: Response, next: NextFunction): v
   const token = authHeader.startsWith('Bearer ') ? authHeader.substring(7) : authHeader;
   try {
     const decoded = jwt.verify(token, env.JWT_SECRET) as {
-      userId: number;
+      userId: string;
       email: string;
     };
 
