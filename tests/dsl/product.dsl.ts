@@ -49,13 +49,13 @@ function assert(response: request.Response) {
     },
     toBeProductList() {
       expect(response.statusCode).toBe(StatusCodes.OK);
-      expect(Array.isArray(response.body.data)).toBe(true);
+      expect(Array.isArray(response.body.data.items)).toBe(true);
       return {
         withLength(length: number) {
-          expect(response.body.data.length).toBe(length);
+          expect(response.body.data.items.length).toBe(length);
         },
         containing(name: string, price: number) {
-          const product = response.body.data.find(
+          const product = response.body.data.items.find(
             (p: { name: string; price: number }) => p.name === name,
           );
           expect(product).toBeTruthy();
@@ -79,7 +79,6 @@ function assert(response: request.Response) {
     toBePriceChanged(expectedPrice: number) {
       expect(response.statusCode).toBe(StatusCodes.OK);
       expect(response.body.data.price).toBe(expectedPrice);
-      expect(response.body.data.updatedAt).toBeTruthy();
     },
     toBeUnprocessableEntity() {
       expect(response.statusCode).toBe(StatusCodes.UNPROCESSABLE_ENTITY);

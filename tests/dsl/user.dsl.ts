@@ -26,7 +26,7 @@ export const auth: AuthDSL = (app: Express) => {
     },
     async whoAmI(token: string) {
       return await request(app)
-        .get(`${env.API_PREFIX}/auth/me`)
+        .get(`${env.API_PREFIX}/auth/whoami`)
         .set('Authorization', `Bearer ${token}`);
     },
     assert,
