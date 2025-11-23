@@ -1,6 +1,7 @@
 import type { ZodOpenApiPathsObject } from 'zod-openapi';
 import { LoginInputDto, LoginOutputDto } from '@/user/application/dto/login.dto.js';
 import { RegisterInputDto, RegisterOutputDto } from '@/user/application/dto/register.dto.js';
+import { WhoAmIOutputDto } from '@/user/application/dto/whoami.dto.js';
 import { ErrorResponse, SuccessResponse } from '../utils.js';
 
 export const userPaths: ZodOpenApiPathsObject = {
@@ -77,6 +78,40 @@ export const userPaths: ZodOpenApiPathsObject = {
         },
         '404': {
           description: 'Invalid credentials',
+          content: {
+            'application/json': {
+              schema: ErrorResponse,
+            },
+          },
+        },
+      },
+    },
+  },
+  '/auth/whoami': {
+    get: {
+      summary: 'Get current user',
+      description: 'Returns the currently authenticated user information',
+      tags: ['Users'],
+      security: [{ bearerAuth: [] }],
+      responses: {
+        '200': {
+          description: 'Current user information',
+          content: {
+            'application/json': {
+              schema: SuccessResponse(WhoAmIOutputDto),
+            },
+          },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: {
+            'application/json': {
+              schema: ErrorResponse,
+            },
+          },
+        },
+        '404': {
+          description: 'User not found',
           content: {
             'application/json': {
               schema: ErrorResponse,
