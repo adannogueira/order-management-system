@@ -114,4 +114,16 @@ export class ProductRepository implements IProductRepository {
 
     return Product.from(result.id, result.name, result.price, result.createdAt, result.updatedAt);
   }
+
+  async findAllInIds(ids: string[]): Promise<Product[]> {
+    const products = await this.db
+      .selectFrom('products')
+      .selectAll()
+      .where('id', 'in', ids)
+      .execute();
+
+    return products.map((product) =>
+      Product.from(product.id, product.name, product.price, product.createdAt, product.updatedAt),
+    );
+  }
 }

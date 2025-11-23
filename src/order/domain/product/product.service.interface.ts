@@ -6,4 +6,5 @@ export interface ProductData {
 
 export interface IProductService {
   getProductById(id: string): Promise<ProductData | null>;
+  getProductsByIds(ids: string[]): Promise<ProductData[]>;
 }

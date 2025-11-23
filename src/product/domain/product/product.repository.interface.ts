@@ -16,6 +16,7 @@ export interface IProductRepository {
   searchByName(name: string): Promise<Product[]>;
   findById(id: string): Promise<Product | null>;
   findAll(pagination: CursorPaginationParams): Promise<CursorPaginatedResult<Product>>;
+  findAllInIds(ids: string[]): Promise<Product[]>;
   save(product: Product): Promise<Product>;
   update(product: Product): Promise<Product>;
 }
